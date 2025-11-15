@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fan de Stranger Things - Contacto</title>
+    <link rel="stylesheet" href="estiloscolores.css" />
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <img src="imagenes/imagenes/Stranger_Things_logo.png.webp" alt="logo" class="logo" />
+            <button class="menu-toggle" type="button" aria-controls="primary-navigation" aria-expanded="false">
+                <span class="sr-only">Abrir menu</span>
+                <span class="menu-toggle-bar"></span>
+                <span class="menu-toggle-bar"></span>
+                <span class="menu-toggle-bar"></span>
+            </button>
+            <nav id="primary-navigation" class="site-nav" aria-label="Navegacion principal">
+                <ul class="nav-list">
+                    <li><a class="textoboton" href="index.html">Home</a></li>
+                    <li><a class="textoboton" href="personajes.html">Personajes</a></li>
+                    <li><a class="textoboton" href="temporadas.html">Temporadas</a></li>
+                    <li><a class="textoboton" href="contacto.html">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+        <h1 class="page-title">Contacto</h1>
+    </header>
+
+    <main>
+
+        <form class="contact-form" novalidate>
+            <label for="fname">Nombre*</label>
+            <input type="text" id="fname" name="fname" required />
+
+            <label for="lname">Apellido</label>
+            <input type="text" id="lname" name="lname" />
+
+            <label for="edad">Edad</label>
+            <input type="number" id="edad" name="edad" min="0" />
+
+            <label for="comentario">Comentario*</label>
+            <textarea id="comentario" name="comentario" cols="30" rows="6" required></textarea>
+
+            <input type="submit" value="Enviar" />
+        </form>
+
+        <div id="form-status" class="contact-feedback" aria-live="polite" role="status"></div>
+    </main>
+
+    <footer class="site-footer">
+        <p>Derechos reservados &copy; 2025</p>
+    </footer>
+    <script src="main.js"></script>
+    <script>
+        const contactForm = document.querySelector('.contact-form');
+        const statusBox = document.getElementById('form-status');
+
+        contactForm.addEventListener('submit', (event) => {
+            event.preventDefault();
+
+            if (!contactForm.checkValidity()) {
+                contactForm.reportValidity();
+                statusBox.textContent = 'Por favor completa los campos obligatorios antes de enviar.';
+                statusBox.className = 'contact-feedback contact-feedback--error';
+                return;
+            }
+
+            statusBox.textContent = 'Gracias! El mensaje fue enviado correctamente.';
+            statusBox.className = 'contact-feedback contact-feedback--success';
+            contactForm.reset();
+        });
+    </script>
+</body>
+</html>
